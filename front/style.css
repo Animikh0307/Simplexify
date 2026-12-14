@@ -255,6 +255,7 @@ body::after {
   position: sticky;
   top: 0;
   z-index: 10;
+  gap: 0.9rem;
 }
 
 .top-nav h2 {
@@ -266,6 +267,14 @@ body::after {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.nav-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .nav-sub {
@@ -1036,6 +1045,11 @@ button {
 }
 
 @media (max-width: 640px) {
+  .nav-logo {
+    width: 30px;
+    height: 30px;
+  }
+  
   .top-nav {
     padding: 0.7rem 1rem;
     min-height: 54px;
