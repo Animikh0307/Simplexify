@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simplexify</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">LPP Solver Workspace</div>
+        <nav class="steps">
+          <div
+            class="step-link active"
+            data-target="panel-input"
+            id="link-input"
+          >
+            1. Fill in the Details
+          </div>
+          <div class="step-link" data-target="panel-tables" id="link-tables">
+            2. The Tables
+          </div>
+          <div
+            class="step-link"
+            data-target="panel-solution"
+            id="link-solution"
+          >
+            3. Solution
+          </div>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="top-nav">
+          <div>
+            <h2>Simplexify</h2>
+            <p class="nav-sub">Linear Programming Solver</p>
+          </div>
+        </header>
+        <div class="workspace-deck">
+          <div id="panel-input" class="content-panel">
+            <section class="panel">
+              <h3 class="panel-title">Model Dimensions</h3>
+              <div class="dim-row">
+                <div class="field">
+                  <label>Decision Variables (n)</label>
+                  <select id="vars-count">
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Boundary Constraints (m)</label>
+                  <select id="cons-count">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Orientation Vector</label>
+                  <select id="opt-goal">
+                    <option value="max">Maximize (Max Z)</option>
+                    <option value="min">Minimize (Min Z)</option>
+                  </select>
+                </div>
+                <button id="btn-init" class="btn-primary">
+                  Generate Workspace
+                </button>
+              </div>
+            </section>
+            <section class="panel" id="matrix-panel">
+              <h3 class="panel-title">Coefficient Matrices</h3>
+              <div class="section-block">
+                <h4 class="sub-heading">Objective Target Function</h4>
+                <div id="obj-wrapper" class="matrix-row"></div>
+              </div>
+              <div class="section-block">
+                <h4 class="sub-heading">Structural Boundary Constraints</h4>
+                <div id="cons-wrapper"></div>
+              </div>
+              <div class="action-footer">
+                <button id="btn-calculate" class="btn-primary">
+                  Execute Big M/Simplex
+                </button>
+                <button id="btn-sample" class="btn-outline">
+                  Inject Demo Suite
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div id="panel-tables" class="content-panel" style="display: none">
+            <section class="panel">
+              <div class="panel-header-row">
+                <h3 class="panel-title">Iterative Simplex Tableaus</h3>
+                <label class="fraction-toggle">
+                  <input type="checkbox" id="chk-fractions" />
+                  <span>Show values as fractions</span>
+                </label>
+              </div>
+              <div id="tables-display-area">
+                <p style="color: var(--text-muted)">
+                  No simulation matrix records mapped yet. Setup variables and
+                  hit calculate to populate iterations.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div id="panel-solution" class="content-panel" style="display: none">
+            <section class="panel">
+              <h3 class="panel-title">Final Analytics Terminal</h3>
+              <div id="solution-display-area">
+                <p style="color: var(--text-muted)">
+                  No system solutions cached. Submit matrix calculations to
+                  print operational reports.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
