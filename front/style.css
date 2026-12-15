@@ -245,17 +245,26 @@ body::after {
   min-height: 90px;
   display: flex;
   align-items: center;
+  gap: 0.9rem;
   padding: 1rem 3rem;
   background: rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 18px 18px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
   position: sticky;
   top: 0;
   z-index: 10;
-  gap: 0.9rem;
+}
+
+.nav-logo {
+  height: 44px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
 
 .top-nav h2 {
@@ -269,14 +278,6 @@ body::after {
   -webkit-text-fill-color: transparent;
 }
 
-.nav-logo {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: 10px;
-  flex-shrink: 0;
-}
-
 .nav-sub {
   font-size: 0.95rem;
   color: var(--text-muted);
@@ -285,6 +286,7 @@ body::after {
 }
 
 .workspace-deck {
+  flex: 1 0 auto;
   padding: 3rem;
   display: flex;
   flex-direction: column;
@@ -301,11 +303,9 @@ body::after {
 }
 
 .panel {
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0.52),
-    rgba(255, 255, 255, 0.28)
-  );
+  background: linear-gradient(to bottom right,
+      rgba(255, 255, 255, 0.52),
+      rgba(255, 255, 255, 0.28));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -420,12 +420,10 @@ button {
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%);
   transform: skewX(-25deg);
 }
 
@@ -772,6 +770,7 @@ button {
   color: var(--text-main);
 }
 
+/* Scroll wrapper for wide tables */
 .tableau-scroll-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -808,6 +807,7 @@ button {
   text-align: center;
 }
 
+/* Sticky Basis column for smooth horizontal mobile scrolling */
 .tableau-data-table th.th-basis {
   position: sticky;
   left: 0;
@@ -907,9 +907,41 @@ button {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────────────────────────────── */
+.site-footer {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 1.15rem 3rem;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px 18px 0 0;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-creators strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
    RESPONSIVE BREAKPOINTS
 ───────────────────────────────────────────────────────────────────────────── */
 
+/* Compact laptops (≤ 1140px) */
 @media (max-width: 1140px) {
   .sidebar {
     width: 240px;
@@ -930,6 +962,7 @@ button {
   }
 }
 
+/* Tablets & Mobile Landscape (≤ 960px) — Slim Sticky Header + Fixed Bottom Tab Bar */
 @media (max-width: 960px) {
   body {
     height: auto;
@@ -943,18 +976,26 @@ button {
     min-height: 100dvh;
   }
 
+  /* Slim sticky top header */
   .top-nav {
     position: sticky;
     top: 0;
     z-index: 20;
     min-height: 58px;
+    gap: 0.65rem;
     padding: 0.75rem 1.5rem;
     background: rgba(255, 255, 255, 0.78);
     border-radius: 0 0 18px 18px;
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   }
 
-  .top-nav > div {
+  .nav-logo {
+    height: 34px;
+    max-width: 110px;
+    border-radius: 7px;
+  }
+
+  .nav-title-group {
     display: flex;
     align-items: baseline;
     gap: 0.65rem;
@@ -971,6 +1012,7 @@ button {
     font-size: 0.82rem;
   }
 
+  /* Fixed bottom tab bar */
   .sidebar {
     position: fixed;
     bottom: 0;
@@ -1008,6 +1050,7 @@ button {
     border-radius: 12px;
   }
 
+  /* Move glowing indicator to top edge of bottom tabs */
   .step-link::before {
     left: 22%;
     right: 22%;
@@ -1028,6 +1071,7 @@ button {
     overflow-y: visible;
   }
 
+  /* Reserve space at bottom so content clears the fixed tab bar */
   .workspace-deck {
     padding: 1.5rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom));
     gap: 1.5rem;
@@ -1042,18 +1086,36 @@ button {
   .panel-title {
     margin-bottom: 1.35rem;
   }
+
+  .workspace-deck {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .site-footer {
+    padding: 1rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
 }
 
+/* Mobile Portrait (≤ 640px) */
 @media (max-width: 640px) {
-  .nav-logo {
-    width: 30px;
-    height: 30px;
-  }
-  
   .top-nav {
     padding: 0.7rem 1rem;
     min-height: 54px;
     border-radius: 0 0 16px 16px;
+  }
+
+  .nav-logo {
+    height: 30px;
+    max-width: 95px;
+    border-radius: 6px;
   }
 
   .top-nav h2 {
@@ -1089,6 +1151,22 @@ button {
     gap: 1rem;
   }
 
+  .workspace-deck {
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+
+  .site-footer {
+    padding: 0.9rem 1rem calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom on input focus */
   input,
   select {
     font-size: 16px;
