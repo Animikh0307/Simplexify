@@ -3,6 +3,7 @@
 ───────────────────────────────────────────────────────────────────────────── */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap");
+
 :root {
   --bg-base: #f1f5f9;
   --bg-surface: #ffffff;
@@ -304,11 +305,9 @@ body::after {
 }
 
 .panel {
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0.52),
-    rgba(255, 255, 255, 0.28)
-  );
+  background: linear-gradient(to bottom right,
+      rgba(255, 255, 255, 0.52),
+      rgba(255, 255, 255, 0.28));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -423,12 +422,10 @@ button {
   left: -100%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%);
   transform: skewX(-25deg);
 }
 
@@ -1185,6 +1182,16 @@ button {
   .top-nav h2 {
     font-size: 1.45rem;
     letter-spacing: -0.8px;
+  }
+
+  .brand-link {
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s ease;
+  }
+
+  .brand-link:hover {
+    opacity: 0.85;
   }
 
   .nav-sub {
