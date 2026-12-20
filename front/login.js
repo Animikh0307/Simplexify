@@ -94,7 +94,8 @@ function setMode(mode) {
     passwordInput.placeholder = "Enter your password";
     passwordInput.autocomplete = "current-password";
   } else if (isSignUp) {
-    subtitle.textContent = "Create an account to save your last 5 LPP calculations";
+    subtitle.textContent =
+      "Create an account to save your last 20 LPP calculations";
     submitBtn.textContent = "Create Account";
     passwordInput.placeholder = "At least 6 characters";
     passwordInput.autocomplete = "new-password";
@@ -145,19 +146,6 @@ window.sb.auth.onAuthStateChange((event) => {
   }
 });
 
-// If already signed in (and not resetting password), send straight to workspace
-(async function checkExistingSession() {
-  const isRecoveryLink =
-    window.location.hash.includes("type=recovery") ||
-    window.location.search.includes("type=recovery");
-  if (isRecoveryLink) return;
-
-  const { data } = await window.sb.auth.getSession();
-  if (data?.session) {
-    window.location.href = "index.html";
-  }
-})();
-
 authForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearMessage();
@@ -191,7 +179,7 @@ authForm.addEventListener("submit", async (e) => {
 
     showMessage("Password updated! Redirecting to Simplexify...", "success");
     setTimeout(() => {
-      window.location.href = "index.html";
+      window.location.replace("/index.html");
     }, 1200);
     return;
   }
@@ -270,7 +258,7 @@ authForm.addEventListener("submit", async (e) => {
     if (data?.session) {
       showMessage("Account created! Redirecting to Simplexify...", "success");
       setTimeout(() => {
-        window.location.href = "index.html";
+        window.location.replace("/index.html");
       }, 900);
     } else {
       showMessage(
@@ -294,5 +282,5 @@ authForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  window.location.href = "index.html";
+  window.location.replace("/index.html");
 });
