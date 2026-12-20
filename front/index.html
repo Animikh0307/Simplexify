@@ -1,138 +1,168 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simplexify</title>
-    <link rel="icon" type="image/png" href="logo.png?v=2" />
-    <link rel="stylesheet" href="style.css?v=4" />
-  </head>
-  <body>
-    <div class="app-layout">
-      <aside class="sidebar">
-        <div class="brand">LPP Solver Workspace</div>
-        <nav class="steps">
-          <div
-            class="step-link active"
-            data-target="panel-input"
-            id="link-input"
-          >
-            1. Fill in the Details
-          </div>
-          <div class="step-link" data-target="panel-tables" id="link-tables">
-            2. The Tables
-          </div>
-          <div
-            class="step-link"
-            data-target="panel-solution"
-            id="link-solution"
-          >
-            3. Solution
-          </div>
-        </nav>
-      </aside>
-      <main class="main-content">
-        <header class="top-nav">
-          <div class="nav-title-group">
-            <h2>Simplexify</h2>
-            <p class="nav-sub">Linear Programming Solver</p>
-          </div>
-        </header>
-        <div class="workspace-deck">
-          <div id="panel-input" class="content-panel">
-            <section class="panel">
-              <h3 class="panel-title">Model Dimensions</h3>
-              <div class="dim-row">
-                <div class="field">
-                  <label>Decision Variables (n)</label>
-                  <select id="vars-count">
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label>Boundary Constraints (m)</label>
-                  <select id="cons-count">
-                    <option value="2">2</option>
-                    <option value="3" selected>3</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label>Orientation Vector</label>
-                  <select id="opt-goal">
-                    <option value="max">Maximize (Max Z)</option>
-                    <option value="min">Minimize (Min Z)</option>
-                  </select>
-                </div>
-                <button id="btn-init" class="btn-primary">
-                  Generate Workspace
-                </button>
-              </div>
-            </section>
-            <section class="panel" id="matrix-panel">
-              <h3 class="panel-title">Coefficient Matrices</h3>
-              <div class="section-block">
-                <h4 class="sub-heading">Objective Target Function</h4>
-                <div id="obj-wrapper" class="matrix-row"></div>
-              </div>
-              <div class="section-block">
-                <h4 class="sub-heading">Structural Boundary Constraints</h4>
-                <div id="cons-wrapper"></div>
-              </div>
-              <div class="action-footer">
-                <button id="btn-calculate" class="btn-primary">
-                  Execute Big M/Simplex
-                </button>
-                <button id="btn-sample" class="btn-outline">
-                  Inject Demo Suite
-                </button>
-              </div>
-            </section>
-          </div>
 
-          <div id="panel-tables" class="content-panel" style="display: none">
-            <section class="panel">
-              <div class="panel-header-row">
-                <h3 class="panel-title">Iterative Simplex Tableaus</h3>
-                <label class="fraction-toggle">
-                  <input type="checkbox" id="chk-fractions" />
-                  <span>Show values as fractions</span>
-                </label>
-              </div>
-              <div id="tables-display-area">
-                <p style="color: var(--text-muted)">
-                  No simulation matrix records mapped yet. Setup variables and
-                  hit calculate to populate iterations.
-                </p>
-              </div>
-            </section>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplexify</title>
+  <link rel="icon" type="image/png" href="logo.png?v=2" />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
 
-          <div id="panel-solution" class="content-panel" style="display: none">
-            <section class="panel">
-              <h3 class="panel-title">Final Analytics Terminal</h3>
-              <div id="solution-display-area">
-                <p style="color: var(--text-muted)">
-                  No system solutions cached. Submit matrix calculations to
-                  print operational reports.
-                </p>
-              </div>
-            </section>
-          </div>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">LPP Solver Workspace</div>
+      <nav class="steps">
+        <div class="step-link active" data-target="panel-input" id="link-input">
+          1. Fill in the Details
+        </div>
+        <div class="step-link" data-target="panel-tables" id="link-tables">
+          2. The Tables
+        </div>
+        <div class="step-link" data-target="panel-solution" id="link-solution">
+          3. Solution
+        </div>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="top-nav">
+        <div class="nav-title-group">
+          <h2>Simplexify</h2>
+          <p class="nav-sub">Linear Programming Solver</p>
         </div>
 
-        <footer class="site-footer">
-          <div class="footer-inner">
-            <span class="footer-copy">
-              &copy; 2026 Simplexify. All rights reserved.
-            </span>
-            <span class="footer-creators">
-              Created by <strong>Animikh</strong> and <strong>Roshmi</strong>
-            </span>
+        <div class="nav-actions">
+          <div class="history-wrapper">
+            <button type="button" id="btn-history" class="nav-icon-btn" title="Calculation History"
+              aria-label="Calculation History" aria-expanded="false">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+            </button>
+
+            <div id="history-dropdown" class="history-dropdown" hidden>
+              <div class="history-dropdown-header">
+                <span>Recent Calculations</span>
+                <span class="history-limit-tag">Last 5</span>
+              </div>
+              <div id="history-list" class="history-list">
+                <p class="history-empty">Loading history...</p>
+              </div>
+            </div>
           </div>
-        </footer>
-      </main>
-    </div>
-    <script src="app.js"></script>
-  </body>
+
+          <button type="button" id="btn-auth-action" class="nav-icon-btn" title="Sign In" aria-label="Sign In">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="workspace-deck">
+        <div id="panel-input" class="content-panel">
+          <section class="panel">
+            <h3 class="panel-title">Model Dimensions</h3>
+            <div class="dim-row">
+              <div class="field">
+                <label>Decision Variables (n)</label>
+                <select id="vars-count">
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Boundary Constraints (m)</label>
+                <select id="cons-count">
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Orientation Vector</label>
+                <select id="opt-goal">
+                  <option value="max">Maximize (Max Z)</option>
+                  <option value="min">Minimize (Min Z)</option>
+                </select>
+              </div>
+              <button id="btn-init" class="btn-primary">
+                Generate Workspace
+              </button>
+            </div>
+          </section>
+          <section class="panel" id="matrix-panel">
+            <h3 class="panel-title">Coefficient Matrices</h3>
+            <div class="section-block">
+              <h4 class="sub-heading">Objective Target Function</h4>
+              <div id="obj-wrapper" class="matrix-row"></div>
+            </div>
+            <div class="section-block">
+              <h4 class="sub-heading">Structural Boundary Constraints</h4>
+              <div id="cons-wrapper"></div>
+            </div>
+            <div class="action-footer">
+              <button id="btn-calculate" class="btn-primary">
+                Execute Big M/Simplex
+              </button>
+              <button id="btn-sample" class="btn-outline">
+                Inject Demo Suite
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div id="panel-tables" class="content-panel" style="display: none">
+          <section class="panel">
+            <div class="panel-header-row">
+              <h3 class="panel-title">Iterative Simplex Tableaus</h3>
+              <label class="fraction-toggle">
+                <input type="checkbox" id="chk-fractions" />
+                <span>Show values as fractions</span>
+              </label>
+            </div>
+            <div id="tables-display-area">
+              <p style="color: var(--text-muted)">
+                No simulation matrix records mapped yet. Setup variables and
+                hit calculate to populate iterations.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div id="panel-solution" class="content-panel" style="display: none">
+          <section class="panel">
+            <h3 class="panel-title">Final Analytics Terminal</h3>
+            <div id="solution-display-area">
+              <p style="color: var(--text-muted)">
+                No system solutions cached. Submit matrix calculations to
+                print operational reports.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span class="footer-copy">
+            &copy; 2026 Simplexify. All rights reserved.
+          </span>
+          <span class="footer-creators">
+            Created by <strong>Animikh</strong> and <strong>Roshmi</strong>
+          </span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+
 </html>

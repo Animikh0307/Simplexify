@@ -14,7 +14,7 @@ class SimplexEngine {
     this.tableau = [];
     this.basis = [];
     this.tableausHistory = [];
-    this.M = 1e6;
+    this.zM = []; // Up1
   }
 
   solve() {
@@ -78,25 +78,23 @@ class SimplexEngine {
         this.tableau[this.m][j] = -this.obj[j];
       }
 
+      // up2
+      this.zM = new Array(totalCols).fill(0);
       if (needsBigM) {
+        // up3
         let artIdx = this.n + slackCount;
         for (let i = 0; i < this.m; i++) {
           if (this.types[i] === ">=" || this.types[i] === "=") {
-            this.tableau[this.m][artIdx] = this.M;
+            this.zM[artIdx] = 1;
             artIdx++;
           }
         }
-
-        let artIdxCheck = this.n + slackCount;
+        // up3
         for (let i = 0; i < this.m; i++) {
           if (this.types[i] === ">=" || this.types[i] === "=") {
-            const zVal = this.tableau[this.m][artIdxCheck];
-            if (Math.abs(zVal) > 1e-12) {
-              for (let j = 0; j < totalCols; j++) {
-                this.tableau[this.m][j] -= zVal * this.tableau[i][j];
-              }
+            for (let j = 0; j < totalCols; j++) {
+              this.zM[j] -= this.tableau[i][j];
             }
-            artIdxCheck++;
           }
         }
       }
@@ -171,14 +169,26 @@ class SimplexEngine {
     return "IterLimit";
   }
 
+  // up4
   _choosePivotCol() {
-    let best = -1e-8,
-      col = -1;
+    const EPS = 1e-8;
+    let col = -1,
+      bestA = 0,
+      bestB = 0;
     const len = this.tableau[0].length - 1;
     for (let j = 0; j < len; j++) {
-      if (this.tableau[this.m][j] < best) {
-        best = this.tableau[this.m][j];
+      const a = this.tableau[this.m][j];
+      const b = this.zM[j];
+      const negative = b < -EPS || (Math.abs(b) <= EPS && a < -EPS);
+      if (!negative) continue;
+      const better =
+        col === -1 ||
+        b < bestB - EPS ||
+        (Math.abs(b - bestB) <= EPS && a < bestA);
+      if (better) {
         col = j;
+        bestA = a;
+        bestB = b;
       }
     }
     return col;
@@ -206,12 +216,19 @@ class SimplexEngine {
     const pivot = this.tableau[r][c];
     const cols = this.tableau[0].length;
     for (let j = 0; j < cols; j++) this.tableau[r][j] /= pivot;
-    for (let i = 0; i <= this.m; i++) {
+    for (let i = 0; i < this.m; i++) {
       if (i === r) continue;
       const f = this.tableau[i][c];
       if (Math.abs(f) < 1e-14) continue;
       for (let j = 0; j < cols; j++)
         this.tableau[i][j] -= f * this.tableau[r][j];
+    }
+    // up5
+    const fa = this.tableau[this.m][c];
+    const fb = this.zM[c];
+    for (let j = 0; j < cols; j++) {
+      this.tableau[this.m][j] -= fa * this.tableau[r][j];
+      this.zM[j] -= fb * this.tableau[r][j];
     }
     this.basis[r] = c;
   }
@@ -226,11 +243,18 @@ class SimplexEngine {
       title,
       headers: [...headers],
       rowLabels,
-      matrix: this.tableau.map((row) =>
-        row.map((val) => {
-          if (!isFinite(val) || Math.abs(val) > 1e8) return "∞";
-          const r = Number(val.toFixed(4));
-          return r === 0 ? 0 : r;
+      matrix: this.tableau.map((row, i) =>
+        row.map((val, j) => {
+          const clean = (v) => {
+            if (!isFinite(v) || Math.abs(v) > 1e8) return "∞";
+            const r = Number(v.toFixed(4));
+            return r === 0 ? 0 : r;
+          };
+          if (i === this.m && Math.abs(this.zM[j]) > 1e-9) {
+            // up6
+            return { a: clean(val), b: clean(this.zM[j]) };
+          }
+          return clean(val);
         }),
       ),
     });
@@ -253,4 +277,5 @@ class SimplexEngine {
     };
   }
 }
+
 module.exports = SimplexEngine;
