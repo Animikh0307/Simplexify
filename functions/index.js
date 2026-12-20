@@ -1,7 +1,7 @@
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
 
-  // Only intercept the exact root path; leave /index.html, /app.js, etc. alone
+  // Only intercept the exact root path; leave /app.html, /app.js, etc. alone
   if (url.pathname !== "/") {
     return context.next();
   }

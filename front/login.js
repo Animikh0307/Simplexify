@@ -179,7 +179,7 @@ authForm.addEventListener("submit", async (e) => {
 
     showMessage("Password updated! Redirecting to Simplexify...", "success");
     setTimeout(() => {
-      window.location.replace("/index.html");
+      window.location.replace("/app.html");
     }, 1200);
     return;
   }
@@ -258,7 +258,7 @@ authForm.addEventListener("submit", async (e) => {
     if (data?.session) {
       showMessage("Account created! Redirecting to Simplexify...", "success");
       setTimeout(() => {
-        window.location.replace("/index.html");
+        window.location.replace("/app.html");
       }, 900);
     } else {
       showMessage(
@@ -282,5 +282,5 @@ authForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  window.location.replace("/index.html");
+  window.location.replace("/app.html");
 });

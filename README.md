@@ -45,7 +45,7 @@ npm install
 
    The API listens on `http://localhost:5000`.
 
-2. Open `front/index.html` in your browser. No build step is needed.
+2. Open `front/app.html` in your browser. No build step is needed.
 
 > **Changing the port:** the server reads the `PORT` environment variable. If you change it, also update `BACKEND_URL` in `front/app.js`. On macOS, AirPlay Receiver may already be using port 5000.
 
