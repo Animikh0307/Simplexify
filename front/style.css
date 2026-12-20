@@ -977,6 +977,7 @@ button {
 .history-dropdown-header {
   display: flex;
   align-items: center;
+  gap: 8px;
   justify-content: space-between;
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--border);
@@ -996,6 +997,32 @@ button {
   background: var(--bg-base);
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
+}
+
+.history-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-clear-btn {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-clear-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.history-clear-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .history-list {

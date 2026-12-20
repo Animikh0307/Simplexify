@@ -17,6 +17,7 @@ const chkFractions = document.getElementById("chk-fractions");
 const btnHistory = document.getElementById("btn-history");
 const historyDropdown = document.getElementById("history-dropdown");
 const historyList = document.getElementById("history-list");
+const btnClearHistory = document.getElementById("btn-clear-history");
 const btnAuthAction = document.getElementById("btn-auth-action");
 
 const ICON_LOGOUT = `
@@ -303,6 +304,7 @@ function updateAuthUI(user) {
     btnAuthAction.classList.remove("is-logout");
     btnAuthAction.title = "Sign In";
     btnAuthAction.setAttribute("aria-label", "Sign In");
+    if (btnClearHistory) btnClearHistory.hidden = true;
   }
 }
 
@@ -364,7 +366,48 @@ function loadHistoryRecord(item) {
   );
 }
 
+async function clearCalculationHistory() {
+  if (!currentUser || !window.sb || !btnClearHistory) return;
+
+  const ok = window.confirm(
+    "Delete all saved calculations from your history? This cannot be undone.",
+  );
+  if (!ok) return;
+
+  btnClearHistory.disabled = true;
+  btnClearHistory.textContent = "Clearing...";
+
+  const { error } = await window.sb
+    .from("calculations")
+    .delete()
+    .eq("user_id", currentUser.id);
+
+  btnClearHistory.disabled = false;
+  btnClearHistory.textContent = "Clear";
+
+  if (error) {
+    console.error("Failed to clear history:", error);
+    historyList.innerHTML = `<p class="history-empty">Error: ${error.message}</p>`;
+    return;
+  }
+
+  btnClearHistory.hidden = true;
+  historyList.innerHTML = `
+    <p class="history-empty">
+      History cleared. Run a problem to save new calculations.
+    </p>`;
+}
+
+if (btnClearHistory) {
+  btnClearHistory.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    await clearCalculationHistory();
+  });
+}
+
 async function fetchAndRenderHistory() {
+  if (btnClearHistory) btnClearHistory.hidden = true;
+
   if (!currentUser || !window.sb) {
     historyList.innerHTML = `
       <p class="history-empty">
@@ -394,6 +437,8 @@ async function fetchAndRenderHistory() {
       </p>`;
     return;
   }
+
+  if (btnClearHistory) btnClearHistory.hidden = false;
 
   historyList.innerHTML = "";
   data.forEach((item) => {
